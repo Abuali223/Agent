@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚀 Strike Team — Mission Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">🚀 Strike Team — Mission Board</h1>
+      <p class="app__subtitle">Vazifalarni jamoa a'zolariga biriktiring va bajaring.</p>
+    </header>
+
+    <!-- Yangi vazifa qo'shish formasi -->
+    <form id="add-form" class="add" autocomplete="off">
+      <input
+        id="task-input"
+        class="add__input"
+        type="text"
+        placeholder="Yangi vazifa... (masalan: login sahifasini yasash)"
+        aria-label="Vazifa matni"
+        maxlength="120"
+        required
+      />
+      <select id="role-select" class="add__role" aria-label="Mas'ul rol">
+        <option value="LEAD">🧭 LEAD</option>
+        <option value="CORE">⚙️ CORE</option>
+        <option value="FACE">🎨 FACE</option>
+        <option value="SHIELD">🛡️ SHIELD</option>
+        <option value="BREAKER">💥 BREAKER</option>
+        <option value="ROCKET">🚀 ROCKET</option>
+        <option value="GATE">🚧 GATE</option>
+      </select>
+      <button class="add__btn" type="submit">Qo'shish</button>
+    </form>
+
+    <!-- Filtrlar -->
+    <div class="filters" role="tablist" aria-label="Filtrlar">
+      <button class="filters__btn is-active" data-filter="all" role="tab">Hammasi</button>
+      <button class="filters__btn" data-filter="active" role="tab">Faol</button>
+      <button class="filters__btn" data-filter="done" role="tab">Bajarilgan</button>
+    </div>
+
+    <!-- Vazifalar ro'yxati -->
+    <ul id="task-list" class="list" aria-live="polite"></ul>
+
+    <!-- Bo'sh holat -->
+    <p id="empty" class="empty" hidden>Hozircha vazifa yo'q. Birinchisini qo'shing! 👆</p>
+
+    <!-- Pastki panel -->
+    <footer class="app__footer">
+      <span id="counter" class="counter">0 ta faol</span>
+      <button id="clear-done" class="clear-btn" type="button">Bajarilganlarni tozalash</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
