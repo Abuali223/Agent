@@ -21,3 +21,12 @@ rad.json
 *.flf
 #Test results file
 TestResults.xml
+
+### Qalqon Bot ###
+# Bot tokeni saqlanadigan fayl — HECH QACHON yuklanmasin
+bot/config.py
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
