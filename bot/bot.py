@@ -10,6 +10,7 @@ Shaxsiy chatда: silka/APK yuboring -> tekshirib beraman.
 Gruppада (admin qilinsam): xavfli silka/APK'ni o'chираман + ogohlantираман.
 """
 
+import os
 import asyncio
 import logging
 
@@ -23,16 +24,23 @@ import scanner
 import messages
 import virustotal
 
+# config.py (local ish uchun) ixtiyoriy — serverда muhit o'zgaruvchilari ishlatiladi.
 try:
     import config
 except ImportError:
-    raise SystemExit(
-        "❌ config.py topilmadi. 'config.example.py' ni 'config.py' deb nusxalang "
-        "va BOT_TOKEN qo'ying (@BotFather'dan olinadi)."
-    )
+    config = None
 
-BOT_TOKEN = getattr(config, "BOT_TOKEN", "")
-VT_API_KEY = getattr(config, "VT_API_KEY", "")
+
+def _setting(name):
+    """Sozlamani oladi: avval muhit o'zgaruvchisi (server), keyin config.py (local)."""
+    val = os.environ.get(name)
+    if val:
+        return val
+    return getattr(config, name, "") if config else ""
+
+
+BOT_TOKEN = _setting("BOT_TOKEN")
+VT_API_KEY = _setting("VT_API_KEY")
 MAX_VT_FILE = 50 * 1024 * 1024  # 50 MB'дан katta faylni yuklab tekshirmaymiz
 
 logging.basicConfig(
@@ -160,7 +168,10 @@ async def on_error(update, context):
 
 def main():
     if not BOT_TOKEN or BOT_TOKEN == "BU_YERGA_TOKEN":
-        raise SystemExit("❌ config.py ичида BOT_TOKEN to'ldirilmagan. @BotFather'dan token oling.")
+        raise SystemExit(
+            "❌ BOT_TOKEN topilmadi. Local ish uchun config.py'ga qo'ying, "
+            "serverда esa BOT_TOKEN muhit o'zgaruvchisini o'rnating. Token: @BotFather."
+        )
 
     app = Application.builder().token(BOT_TOKEN).build()
 
